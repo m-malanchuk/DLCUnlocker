@@ -1,0 +1,32 @@
+{
+  "name": "dlc-unlocker",
+  "version": "1.0.0",
+  "private": true,
+  "os": ["linux"],
+  "description": "Linux desktop app for managing Steam DLC integrations",
+  "scripts": {
+    "start": "tauri dev",
+    "dev": "npm run ui:dev",
+    "ui:dev": "vite --config vite.config.mts",
+    "build": "npm run ui:build",
+    "ui:build": "tsc --noEmit -p tsconfig.json && vite build --config vite.config.mts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build",
+    "test": "cargo test --manifest-path src-tauri/Cargo.toml --lib"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "2.13.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.0",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "typescript": "7.0.2",
+    "vite": "8.4.2"
+  }
+}
