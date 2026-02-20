@@ -1,0 +1,165 @@
+.sidebar {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  border-right: 1px solid var(--line-soft);
+  background: var(--sidebar);
+}
+
+.sidebarTopbar {
+  display: flex;
+  height: 46px;
+  flex: 0 0 auto;
+  align-items: center;
+  padding: 4px 12px;
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--sidebar);
+}
+
+.searchBox {
+  display: flex;
+  width: 100%;
+  height: 36px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 9px;
+  color: var(--muted);
+}
+
+.searchBox input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  color: var(--text);
+  background: transparent;
+  font-size: 16px;
+}
+
+.searchBox input::placeholder { color: var(--faint); }
+.searchBox kbd {
+  display: grid;
+  width: 21px;
+  height: 22px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--faint);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.searchIcon { width: 17px; height: 17px; flex: 0 0 auto; }
+.libraryTools { padding: 0 12px; }
+.libraryHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px 4px 8px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 720;
+  letter-spacing: .08em;
+}
+
+.libraryHeadingActions { display: flex; align-items: center; gap: 6px; }
+.folderAddButton {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  padding: 0;
+  border: 2px solid var(--line);
+  border-radius: 7px;
+  color: var(--muted);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.folderAddButton:hover { border-color: var(--accent); color: var(--accent); }
+.folderAddButton svg { width: 15px; height: 15px; }
+.gameList {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  padding: 0 8px 8px;
+  scrollbar-color: var(--line) transparent;
+  scrollbar-width: thin;
+}
+
+.sidebarFolder { min-width: 0; margin: 2px 0; border: 1px solid transparent; border-radius: 8px; transition: background .12s, border-color .12s; }
+.dropTarget { border-color: var(--accent); background: var(--surface-hover); }
+.sidebarFolderHeading {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 7px;
+  color: var(--text);
+  text-align: left;
+  background: transparent;
+  cursor: pointer;
+}
+
+.sidebarFolderHeading:hover { background: var(--surface-hover); box-shadow: inset 0 0 0 2px var(--focus); }
+:global(html[data-input-modality='keyboard']) .sidebarFolderHeading:focus-visible { box-shadow: inset 0 0 0 2px var(--focus); }
+.sidebarFolderName { min-width: 0; flex: 1; overflow: hidden; font-size: 15px; font-weight: 620; text-overflow: ellipsis; white-space: nowrap; }
+.countPill { min-width: 23px; padding: 2px 6px; border: 1px solid var(--line); border-radius: 7px; color: var(--muted); text-align: center; background: var(--surface); font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.folderChevron { width: 14px; flex: 0 0 auto; color: var(--faint); font-size: 19px; line-height: 1; transform: rotate(0); transition: transform .12s; }
+.expanded { transform: rotate(90deg); }
+.sidebarFolderItems { padding: 0 0 4px 7px; }
+.sidebarFolderItems .gameItem { min-height: 48px; }
+.newFolderForm { display: grid; grid-template-columns: minmax(0, 1fr) 32px 32px; gap: 5px; padding: 5px 3px 8px; }
+.newFolderForm input { width: 100%; min-width: 0; height: 34px; padding: 0 8px; border: 2px solid var(--line); border-radius: 7px; outline: 0; color: var(--text); background: var(--surface); font-size: 15px; }
+.newFolderForm input:hover { border-color: var(--focus); }
+.newFolderForm button { border: 2px solid var(--line); border-radius: 7px; color: var(--text); background: var(--surface); font-size: 16px; cursor: pointer; }
+.newFolderForm button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.newFolderForm button:disabled { opacity: .5; cursor: default; }
+.gameItem { display: flex; width: 100%; min-width: 0; min-height: 54px; align-items: center; gap: 9px; margin: 2px 0; padding: 6px 8px; border: 2px solid transparent; border-radius: 8px; text-align: left; background: transparent; cursor: pointer; transition: background .12s, border-color .12s; }
+.gameItem:hover { background: var(--surface-hover); }
+.gameSelected { border-color: var(--line); background: var(--surface); }
+.gameDragging { opacity: .48; }
+.gameItemIcon { display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border: 1px solid var(--line); border-radius: 8px; color: var(--accent); background: var(--surface-raised); font-size: 16px; font-weight: 700; }
+.gameItemCopy { display: grid; min-width: 0; flex: 1; gap: 3px; }
+.gameItemName { overflow: hidden; color: var(--text); font-size: 16px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.gameItemPath { overflow: hidden; color: var(--faint); font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
+.gameItemArrow { color: var(--faint); font-size: 20px; line-height: 1; }
+.gameSelected .gameItemArrow { color: var(--accent); }
+.listEmpty { margin: 13px 10px; color: var(--muted); font-size: 16px; }
+.gameSkeletons { display: grid; gap: 8px; padding: 4px; }
+.gameSkeleton { height: 50px; border-radius: 8px; background: linear-gradient(100deg, var(--surface) 30%, var(--surface-raised) 48%, var(--surface) 70%); background-size: 230% 100%; animation: skeleton 1.4s ease-in-out infinite; }
+.sidebarFooter { display: grid; gap: 3px; padding: 10px 12px 12px; border-top: 1px solid var(--line-soft); }
+.sidebarAction { display: flex; min-height: 37px; align-items: center; gap: 9px; padding: 0 8px; border: 0; border-radius: 7px; color: var(--text); text-align: left; background: transparent; font-size: 16px; font-weight: 600; cursor: pointer; }
+.sidebarAction:hover { background: var(--surface-hover); box-shadow: inset 0 0 0 2px var(--focus); }
+:global(html[data-input-modality='keyboard']) .sidebarAction:focus-visible { box-shadow: inset 0 0 0 2px var(--focus); }
+.actionIcon { width: 18px; height: 18px; flex: 0 0 auto; color: var(--accent); }
+.appearanceSettings { display: grid; grid-column: 1 / -1; gap: 12px; margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--line-soft); }
+.themePicker, .languagePicker { display: grid; min-width: 0; grid-template-columns: 18px minmax(0, 1fr); align-items: center; gap: 8px; padding: 0 8px; color: var(--text); font-size: 15px; font-weight: 600; }
+.themeSwatch, .languageSymbol { display: grid; width: 18px; height: 18px; flex: 0 0 auto; place-items: center; color: var(--accent); }
+.themePicker > span:nth-child(2), .languagePicker > span:nth-child(2) { line-height: 18px; }
+.languageSymbol { font-size: 16px; font-weight: 650; line-height: 18px; }
+.themeSwatch svg { width: 17px; height: 17px; }
+.appearanceChoices { display: flex; min-width: 0; grid-column: 1 / -1; flex-wrap: wrap; gap: 4px; }
+.themeChoices { flex-wrap: nowrap; }
+.languageChoices { flex-wrap: wrap; }
+.appearanceChoice { display: grid; width: 31px; height: 31px; flex: 0 0 31px; place-items: center; padding: 0; border: 2px solid var(--line); border-radius: 7px; color: var(--text); background: var(--surface); font-size: 12px; font-weight: 700; line-height: 1; cursor: pointer; transition: border-color .12s, box-shadow .12s, transform .12s; }
+.appearanceChoice:hover { border-color: var(--accent-strong); transform: translateY(-1px); }
+:global(html[data-input-modality='keyboard']) .appearanceChoice:focus-visible { border-color: transparent; box-shadow: none; }
+.themeChoice { border: 0; }
+.themeChoice:hover { border: 0; filter: brightness(1.08); }
+.languageChoice { background: var(--surface); }
+.languageChoice:hover { border-color: var(--line); }
+.languageSelected { border-color: var(--accent); color: var(--accent-ink); background: var(--accent); }
+
+@media (max-width: 650px) {
+  .sidebar { max-height: 310px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .gameList { max-height: 142px; }
+  .sidebarFooter { grid-template-columns: 1fr 1fr; }
+  .appearanceSettings { grid-column: 1 / -1; }
+}
