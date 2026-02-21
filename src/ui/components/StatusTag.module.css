@@ -1,0 +1,10 @@
+.tag { display: inline-flex; min-height: 28px; align-items: center; justify-content: center; gap: 6px; padding: 2px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--text); background: var(--surface); font-size: 15px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.small { min-height: 26px; padding: 1px 8px; font-size: 14px; }
+.native { border-color: var(--runtime-native-line); color: var(--runtime-native-text); background: var(--runtime-native-bg); }
+.proton { border-color: var(--runtime-proton-line); color: var(--runtime-proton-text); background: var(--runtime-proton-bg); }
+.unknown { color: var(--muted); background: var(--surface); }
+.source { border-color: var(--line); color: var(--text); background: var(--surface-raised); }
+.smoke { border-color: var(--provider-smoke-line); color: var(--provider-smoke-text); background: var(--provider-smoke-bg); }
+.creamlinux { border-color: var(--provider-cream-line); color: var(--provider-cream-text); background: var(--provider-cream-bg); }
+.official { border-color: var(--official-line); color: var(--official-text); background: var(--official-bg); }
+.inactive { border-color: var(--inactive-line); color: var(--inactive-text); background: var(--inactive-bg); }
