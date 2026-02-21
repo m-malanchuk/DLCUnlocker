@@ -1,0 +1,43 @@
+.gameEditor {
+  width: min(590px, calc(100vw - 28px));
+  max-height: calc(100vh - 28px);
+  overflow: auto;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  color: var(--text);
+  background: var(--sidebar);
+  box-shadow: 0 22px 72px #0006;
+}
+
+.gameEditor::backdrop { background: #070a0d99; backdrop-filter: blur(2px); }
+.gameEditor form { display: grid; gap: 15px; }
+.editorHeading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 2px; }
+.editorHeading h2 { margin: 4px 0 0; font-size: 22px; font-weight: 700; }
+.editorEyebrow { color: var(--muted); font-size: 14px; font-weight: 700; letter-spacing: .08em; }
+.editorField { display: grid; min-width: 0; gap: 7px; color: var(--text); font-size: 16px; font-weight: 600; }
+.editorField > input, .editorField > select, .editorPathRow input, .editorField > span > input { width: 100%; min-width: 0; height: 42px; padding: 0 10px; border: 2px solid var(--line); border-radius: 7px; color: var(--text); background-color: var(--surface); font-size: 16px; }
+.editorField > select { padding-right: 30px; border: 2px solid var(--accent-strong); border-radius: 8px; font-weight: 600; }
+.editorField input:hover, .editorField select:hover { border-color: var(--focus); }
+.editorPathRow { display: flex; min-width: 0; gap: 7px; }
+.editorPathRow input { flex: 1; }
+.browseButton { min-height: 39px; }
+.editorSelectRow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.editorField select:disabled { border-color: var(--line); color: var(--muted); }
+.steamLinkField { display: grid; position: relative; gap: 8px; }
+.steamResults { overflow: auto; max-height: 210px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.steamResult { display: flex; width: 100%; min-height: 42px; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 10px; border: 0; border-bottom: 1px solid var(--line-soft); color: var(--text); text-align: left; background: transparent; font-size: 16px; font-weight: 500; cursor: pointer; }
+.steamResult:last-child { border-bottom: 0; }
+.steamResult:hover, .steamResult[aria-selected='true'] { background: var(--surface-hover); box-shadow: inset 0 0 0 2px var(--focus); }
+:global(html[data-input-modality='keyboard']) .steamResult:focus-visible { box-shadow: inset 0 0 0 2px var(--focus); }
+.steamResultId { flex: 0 0 auto; color: var(--muted); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.selectionNote { margin: 0; color: var(--muted); font-size: 15px; }
+.unlinkButton { justify-self: start; padding: 2px 0; border: 0; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; background: transparent; font-size: 15px; cursor: pointer; }
+.unlinkButton:hover { color: var(--accent); box-shadow: inset 0 0 0 2px var(--focus); }
+:global(html[data-input-modality='keyboard']) .unlinkButton:focus-visible { box-shadow: inset 0 0 0 2px var(--focus); }
+.editorError { padding: 9px 10px; border: 1px solid var(--error-line); border-radius: 7px; color: var(--error-text); background: var(--error-bg); font-size: 15px; }
+.editorActions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 3px; }
+
+@media (max-width: 650px) {
+  .editorSelectRow { grid-template-columns: 1fr; }
+}
