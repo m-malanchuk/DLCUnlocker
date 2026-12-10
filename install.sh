@@ -201,8 +201,6 @@ ICON_SOURCE_DIR="$PAYLOAD_DIR/share/icons/hicolor"
 [[ -x "$BIN_SOURCE" ]] || fail 'release archive does not contain the executable.'
 [[ -d "$RESOURCE_SOURCE/SmokeAPI" ]] || fail 'release archive is missing SmokeAPI resources.'
 [[ -d "$RESOURCE_SOURCE/creamlinux" ]] || fail 'release archive is missing CreamLinux resources.'
-[[ -f "$RESOURCE_SOURCE/gstreamer-1.0/libgsttauriasset.so" ]] \
-  || fail 'release archive is missing the GStreamer asset plugin.'
 [[ -f "$DESKTOP_SOURCE" ]] || fail 'release archive is missing its desktop entry.'
 [[ -f "$ICON_SOURCE_DIR/128x128/apps/dlc-unlocker.png" ]] \
   || fail 'release archive is missing its application icon.'
@@ -231,7 +229,7 @@ fi
 if (( CHECK_ONLY == 1 )); then
   printf 'Release archive is valid: %s\n' "$BUNDLE_PATH"
   printf 'Checksum: %s\n' "$CHECKSUM_STATUS"
-  printf 'Contains executable, SmokeAPI, CreamLinux, GStreamer plugin, desktop entry, and icon.\n'
+  printf 'Contains executable, SmokeAPI, CreamLinux, desktop entry, and icon.\n'
   exit 0
 fi
 

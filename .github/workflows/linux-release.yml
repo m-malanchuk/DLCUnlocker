@@ -1,0 +1,83 @@
+name: Linux release build
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libwebkit2gtk-4.1-dev libayatana-appindicator3-dev \
+            librsvg2-dev patchelf libfuse2t64 xdg-utils
+          rustup default stable
+
+      - name: Check release tag
+        if: github.ref_type == 'tag'
+        run: |
+          version=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          npm_version=$(node -p "require('./package.json').version")
+          cargo_version=$(cargo metadata --locked --no-deps --format-version 1 \
+            --manifest-path src-tauri/Cargo.toml \
+            | jq -er '.packages[] | select(.name == "dlc-unlocker") | .version')
+          if [[ "$GITHUB_REF_NAME" != "v$version" || "$npm_version" != "$version" || "$cargo_version" != "$version" ]]; then
+            echo "The release tag and the Tauri, npm, and Cargo versions must match." >&2
+            exit 1
+          fi
+
+      - run: npm ci
+      - run: cargo test --locked --manifest-path src-tauri/Cargo.toml --lib
+      - run: npm run tauri:build -- --bundles appimage -- --locked
+
+      - name: Package and verify both download options
+        run: |
+          bash scripts/package-linux-release.sh \
+            src-tauri/target/release/bundle/appimage "$RUNNER_TEMP/release-assets"
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: dlc-unlocker-linux-x86_64
+          path: ${{ runner.temp }}/release-assets/
+          if-no-files-found: error
+          compression-level: 0
+
+  draft-release:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: dlc-unlocker-linux-x86_64
+          path: release-assets
+
+      - name: Create draft GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" release-assets/* \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --draft \
+            --title "DLC Unlocker ${GITHUB_REF_NAME}" \
+            --notes 'Linux x86-64. Make the downloaded AppImage executable and launch it, or download install.sh, the tar.gz archive, and its .sha256 file together and run `bash install.sh --archive dlc-unlocker-linux-x86_64.tar.gz`.'
