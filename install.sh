@@ -2,6 +2,7 @@
 set -Eeuo pipefail
 
 readonly APP_ID="dlc-unlocker"
+readonly DEFAULT_REPOSITORY="m-malanchuk/DLCUnlocker"
 readonly RELEASE_ASSET="dlc-unlocker-linux-x86_64.tar.gz"
 readonly LOCAL_BUNDLE_DIRECTORY="src-tauri/target/release/bundle/local"
 
@@ -22,7 +23,8 @@ Options:
   --check                  Validate the release archive without installing it.
   -h, --help               Show this help.
 
-With no source option, the installer looks for the locally built release archive
+When piped into Bash with no source option, the installer downloads the latest
+public DLC Unlocker release. When run from a file, it looks for the built archive
 in src-tauri/target/release/bundle/local/ relative to the project checkout.
 The installer does not require sudo and does not install system packages.
 EOF
@@ -54,12 +56,6 @@ sha256_file() {
   fi
 }
 
-SCRIPT_SOURCE="${BASH_SOURCE[0]}"
-case "$SCRIPT_SOURCE" in
-  /dev/stdin|/proc/self/fd/*) SCRIPT_DIR="$PWD" ;;
-  *) SCRIPT_DIR="$(cd -- "$(dirname -- "$SCRIPT_SOURCE")" && pwd)" ;;
-esac
-
 REPOSITORY=""
 ARCHIVE_ARGUMENT=""
 CHECK_ONLY=0
@@ -89,6 +85,14 @@ done
 
 [[ -z "$REPOSITORY" || -z "$ARCHIVE_ARGUMENT" ]] \
   || fail 'choose either --repo or --archive, not both.'
+
+if [[ -z "$REPOSITORY" && -z "$ARCHIVE_ARGUMENT" ]]; then
+  SCRIPT_SOURCE="${BASH_SOURCE[0]:-}"
+  case "$SCRIPT_SOURCE" in
+    ''|/dev/stdin|/dev/fd/*|/proc/self/fd/*) REPOSITORY="$DEFAULT_REPOSITORY" ;;
+    *) SCRIPT_DIR="$(cd -- "$(dirname -- "$SCRIPT_SOURCE")" && pwd)" ;;
+  esac
+fi
 
 [[ "$(uname -s)" == Linux ]] || fail 'this application supports Linux only.'
 case "$(uname -m)" in
