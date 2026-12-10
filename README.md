@@ -1,6 +1,6 @@
 # DLC Unlocker
 
-DLC Unlocker is a Linux desktop application for managing CreamLinux and SmokeAPI DLC settings for Steam games.
+DLC Unlocker is a Linux desktop application for managing DLC settings for Steam games with [CreamLinux](https://github.com/anticitizn/creamlinux) and [Smoke](https://github.com/acidicoala/smoke).
 
 ## Features
 
